@@ -1,0 +1,27 @@
+Feature: Login to Application
+
+  Scenario Outline: Successful login with valid credentials
+    Given I open the login page
+    When I type "<username>" into the username field
+    And I type "<password>" into the password field
+    And I click the Log In button
+    Then I should be logged in successfully
+
+  Examples:
+    | username               | password    |
+    | rahul.kumar@gmail.com    | Mysore123   |
+    | siva@sivamail.com        | Bangalore456|
+    | kumar.ravi@yahoo.com     | Chennai789  |
+
+  Scenario Outline: Unsuccessful login with invalid credentials
+    Given I open the login page
+    When I type "<username>" into the username field
+    And I type "<password>" into the password field
+    And I click the Log In button
+    Then I should see an error message
+
+  Examples:
+    | username               | password    |
+    | rahul.kumar@gmail.com    | wrongpass   |
+    | siva@sivamail.com        |             |
+    |                         | Bangalore456|

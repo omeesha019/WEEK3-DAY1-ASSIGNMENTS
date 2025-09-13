@@ -1,0 +1,58 @@
+Feature: Search for buses
+
+  Scenario Outline: Search for buses with valid source and destination
+    Given I open the search page
+    When I select "<source>" as the source city
+    And I select "<destination>" as the destination city
+    And I select "<date>" as the date of journey
+    And I click the "Search buses" button
+    Then I should see the search results
+
+  Examples:
+    | source      | destination | date       |
+    | Bangalore   | Chennai     | 14 Sep, 2025 |
+    | Hyderabad   | Bangalore   | 15 Sep, 2025 |
+    | Kochi       | Trivandrum  | 16 Sep, 2025 |
+
+  Scenario Outline: Search for buses with women booking option
+    Given I open the search page
+    When I select "<source>" as the source city
+    And I select "<destination>" as the destination city
+    And I select "<date>" as the date of journey
+    And I enable the "Booking for women" option
+    And I click the "Search buses" button
+    Then I should see the search results with women booking option
+
+  Examples:
+    | source      | destination | date       |
+    | Bangalore   | Chennai     | 14 Sep, 2025 |
+    | Hyderabad   | Bangalore   | 15 Sep, 2025 |
+    | Kochi       | Trivandrum  | 16 Sep, 2025 |
+
+  Scenario Outline: Search for buses with today's date
+    Given I open the search page
+    When I select "<source>" as the source city
+    And I select "<destination>" as the destination city
+    And I select "Today" as the date of journey
+    And I click the "Search buses" button
+    Then I should see the search results with today's date
+
+  Examples:
+    | source      | destination |
+    | Bangalore   | Chennai     |
+    | Hyderabad   | Bangalore   |
+    | Kochi       | Trivandrum  |
+
+  Scenario Outline: Search for buses with tomorrow's date
+    Given I open the search page
+    When I select "<source>" as the source city
+    And I select "<destination>" as the destination city
+    And I select "Tomorrow" as the date of journey
+    And I click the "Search buses" button
+    Then I should see the search results with tomorrow's date
+
+  Examples:
+    | source      | destination |
+    | Bangalore   | Chennai     |
+    | Hyderabad   | Bangalore   |
+    | Kochi       | Trivandrum  |

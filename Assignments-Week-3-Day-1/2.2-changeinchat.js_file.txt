@@ -1,0 +1,43 @@
+       // Generate appropriate prompt keys based on selections and language/engine combination
+        if (isFeatureChecked && isPageChecked) {
+            // Both feature and page selected - generate combined output
+            if (this.isJavaSelenium(lang, eng)) {
+                promptKeys.push('CUCUMBER_WITH_SELENIUM_JAVA_STEPS');
+            } else {
+                // For non-Java/Selenium combinations, generate separately
+                promptKeys.push('CUCUMBER_ONLY');
+                this.addUnsupportedLanguageMessage(lang, eng);
+            }
+        } else if (isFeatureChecked) {
+            // Feature file only
+            promptKeys.push('CUCUMBER_ONLY');
+        } else if (isPageChecked) {
+            // Page object only
+            if (this.isJavaSelenium(lang, eng)) {
+                promptKeys.push('SELENIUM_JAVA_PAGE_ONLY');
+            } else if (this.isplaywrightTypescript(lang, eng)){
+                promptKeys.push('PLAYWRIGHT_TS_PAGE_ONLY');      
+            } else {
+                this.addUnsupportedLanguageMessage(lang, eng);
+            }
+        }
+
+        return promptKeys;
+    }
+
+    /**
+     * Helper method to check if the combination is Java + Selenium
+     */
+    isJavaSelenium(language, engine) {
+        return language === 'java' && engine === 'selenium';
+    }
+    isplaywrightTypescript(language, engine) {
+    return language === 'ts' && engine === 'playwright';
+    }
+    isCSharpSelenium(language, engine) {
+        return language === 'csharp' && engine === 'selenium';
+    }
+
+    isPythonSelenium(language, engine) {
+        return language === 'python' && engine === 'selenium';
+    }

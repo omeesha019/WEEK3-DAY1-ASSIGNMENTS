@@ -1,0 +1,71 @@
+package com.testleaf.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+/**
+ * Page Object for Login Page
+ */
+public class LoginPage {
+
+    private WebDriver driver;
+
+    /**
+     * Constructor to initialize the WebDriver
+     * @param driver the WebDriver instance
+     */
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    /**
+     * Enter the username
+     * @param username the username to enter
+     */
+    public void enterUsername(String username) {
+        WebElement usernameInput = driver.findElement(By.id("username"));
+        usernameInput.sendKeys(username);
+    }
+
+    /**
+     * Enter the password
+     * @param password the password to enter
+     */
+    public void enterPassword(String password) {
+        WebElement passwordInput = driver.findElement(By.id("password"));
+        passwordInput.sendKeys(password);
+    }
+
+    /**
+     * Click the login button
+     */
+    public void clickLoginButton() {
+        WebElement loginButton = driver.findElement(By.id("Login"));
+        loginButton.click();
+    }
+
+    /**
+     * Get the username input field
+     * @return the username input field
+     */
+    public WebElement getUsernameInput() {
+        return driver.findElement(By.id("username"));
+    }
+
+    /**
+     * Get the password input field
+     * @return the password input field
+     */
+    public WebElement getPasswordInput() {
+        return driver.findElement(By.id("password"));
+    }
+
+    /**
+     * Get the login button
+     * @return the login button
+     */
+    public WebElement getLoginButton() {
+        return driver.findElement(By.id("Login"));
+    }
+}

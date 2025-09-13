@@ -1,0 +1,50 @@
+\\1. Get the same code template for playwright typescript
+
+PLAYWRIGHT_TS_PAGE_ONLY: `
+  Instructions:
+  - Generate ONLY a Playwright TypeScript Page Object Class (no test code).
+  - Add TypeDoc comments for methods & class.
+  - Use Playwright 1.50+ compatible imports.
+  - Use meaningful method names.
+  - Do NOT include explanations or test code.
+
+  Context:
+  DOM:
+  \`\`\`html
+  \${domContent}
+  \`\`\`
+
+  Example:
+  \`\`\`ts
+  import { Page } from '@playwright/test';
+
+  /**
+   * Page Object for Component Page
+   */
+  export class ComponentPage {
+    constructor(private page: Page) {}
+
+    // Add methods as per the DOM
+  }
+  \`\`\`
+
+  Persona:
+  - Audience: Automation engineer focusing on maintainable POM structure.
+
+  Output Format:
+  - A single TypeScript class inside a \`\`\`ts\`\`\` block.
+
+  Tone:
+  - Clean, maintainable, enterprise-ready.
+`
+------------------------------------------------------------------
+------------------------------------------------------------------
+
+\\ 2. Append CODE_GENERATOR_TYPES
+
+export const CODE_GENERATOR_TYPES = {
+  SELENIUM_JAVA_PAGE_ONLY: 'Selenium-Java-Page-Only',
+  PLAYWRIGHT_TS_PAGE_ONLY: 'Playwright-TS-Page-Only',
+  CUCUMBER_ONLY: 'Cucumber-Only',
+  CUCUMBER_WITH_SELENIUM_JAVA_STEPS: 'Cucumber-With-Selenium-Java-Steps',
+};

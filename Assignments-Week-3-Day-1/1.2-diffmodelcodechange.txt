@@ -1,0 +1,17 @@
+Update popup.js as below:
+
+// Model options by provider
+    const modelsByProvider = {
+      groq: [
+        { value: 'deepseek-r1-distill-llama-70b', label: 'deepseek-r1-distill-llama-70b' },
+        { value: 'llama-3.3-70b-versatile', label: 'llama-3.3-70b-versatile' },
+        { value: 'openai/gpt-oss-120b', label: 'OpenAI GPT-OSS-120B' },    //newly added
+        { value: 'moonshotai/kimi-k2-instruct-0905', label: 'Moonshot Kimi-K2-Instruct-0905' } //newly added
+      ],
+      openai: [
+        { value: 'gpt-4o', label: 'GPT-4o' },
+        { value: 'gpt-4o-mini', label: 'GPT-4o Mini' },
+
+      ] 
+    };
+
